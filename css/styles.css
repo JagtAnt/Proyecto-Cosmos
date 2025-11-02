@@ -1,0 +1,98 @@
+:root{
+  --bg-1: #03040a;
+  --bg-2: #0b1533;
+  --card: rgba(255,255,255,0.04);
+  --text: #e6eef8;
+  --muted: #b7c3d9;
+  --accent: #6fb3ff;
+  --accent-2: #a56eff;
+  --radius: 12px;
+  --container: 1000px;
+  --focus: 3px solid rgba(111,179,255,0.35);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(circle at 20% 10%,var(--bg-2),var(--bg-1));color:var(--text);-webkit-font-smoothing:antialiased}
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+
+/* Skip link */
+.skip-link{
+  position:fixed;
+  left:-999px;
+  top:auto;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  z-index:100;
+}
+.skip-link:focus{
+  left:1rem;
+  top:1rem;
+  width:auto;
+  height:auto;
+  padding:.5rem .75rem;
+  background:#fff;
+  color:#000;
+  border-radius:6px;
+  box-shadow:0 6px 20px rgba(0,0,0,.5);
+}
+
+/* Header */
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.site-title{margin:.1rem 0;font-size:1.25rem}
+.site-sub{margin:0;color:var(--muted);font-size:.9rem}
+
+/* Nav */
+.nav-list{display:flex;gap:.5rem;list-style:none;padding:0;margin:0}
+.nav-list a{
+  display:inline-block;padding:.45rem .7rem;border-radius:10px;text-decoration:none;color:var(--text);background:transparent;border:1px solid transparent;
+}
+.nav-list a:hover,
+.nav-list a:focus{outline:none;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:translateY(-2px)}
+.nav-list a[aria-current="true"], .nav-list a.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#021124;
+  font-weight:600;
+}
+
+/* Main */
+.site-main{padding:2rem 0}
+.content h2{margin-top:0;font-size:1.5rem}
+.content p{color:var(--muted);line-height:1.5}
+
+/* Cards / media */
+.hero-figure{margin:1rem 0;border-radius:var(--radius);overflow:hidden;background:var(--card);padding:.5rem}
+.hero-figure img{display:block;width:100%;height:auto}
+
+/* Imagen por seccion */
+.media-grid{display:grid;grid-template-columns:1fr 380px;gap:1rem;align-items:start}
+@media (max-width:900px){ .media-grid{grid-template-columns:1fr} }
+
+/* Botones */
+.button{
+  display:inline-block;padding:.5rem .8rem;border-radius:8px;border:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);
+  color:var(--text);cursor:pointer;text-decoration:none;
+}
+.button:focus{outline:none;box-shadow:var(--focus)}
+
+/* Footer */
+.kv{font-size:.95rem;color:var(--muted)}
+.footer-inner{color:var(--muted);font-size:.9rem;padding:1rem 0;border-top:1px solid rgba(255,255,255,0.03)}
+
+/* Focus para navegacion por teclado */
+:focus{outline: none}
+a:focus, button:focus{box-shadow:var(--focus);border-radius:8px}
+
+/* animacion */
+.fade-in{animation:fadeIn .36s ease-out both}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+/* Informacion de planeta */
+#planet-info figure{margin:0}
+#planet-info img{border-radius:10px;max-width:100%;height:auto;display:block;margin-bottom:.5rem}
