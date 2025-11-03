@@ -1,16 +1,73 @@
-<h2>Inicio</h2>
-<p class="kv">Bienvenido al recurso educativo sobre el cosmos. Explora Planetas, Estrellas y Galaxias, y una introducción al Espacio-tiempo.</p>
+<section class="inicio-hero" aria-labelledby="hero-title" style="margin-bottom:1.25rem">
+  <div style="display:grid;grid-template-columns:1fr;gap:1rem;">
+    <div>
+      <h2 id="hero-title">Explorando el Cosmos</h2>
+      <p class="kv">Un recurso interactivo para aprender sobre planetas, estrellas, galaxias y el espacio-tiempo. Descubre datos visuales y curiosidades!</p>
 
-<div class="media-grid">
+      <p style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <a href="#planetas" class="button" data-section="planetas" role="button">Explorar Planetas</a>
+        <a href="#estrellas" class="button" data-section="estrellas" role="button">Ver Estrellas</a>
+        <a href="#espaciotiempo" class="button" data-section="espaciotiempo" role="button">Espacio-tiempo</a>
+      </p>
+    </div>
+
+    <figure class="hero-figure" aria-hidden="false" style="margin-top:.5rem">
+      <img src="images/universo_webb.png" alt="Fondo del cosmos con galaxias" width="1200" height="675">
+      <figcaption class="kv">Fotografía tomada por el telescopio James Webb de la NASA.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Cards resumen -->
+<section aria-label="Resumen de secciones" style="margin-bottom:1.25rem">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+    <article class="card" role="article" style="background:rgba(255,255,255,0.02);padding:1rem;border-radius:10px">
+      <h3>Planetas</h3>
+      <p class="kv">Recorrido por los planetas del sistema solar: imágenes, datos y curiosidades.</p>
+      <p><a class="button" data-section="planetas" href="#planetas">Ir a Planetas</a></p>
+    </article>
+
+    <article class="card" role="article" style="background:rgba(255,255,255,0.02);padding:1rem;border-radius:10px">
+      <h3>Estrellas y Galaxias</h3>
+      <p class="kv">Tipos de estrellas, formación y las maravillas de las galaxias.</p>
+      <p><a class="button" data-section="estrellas" href="#estrellas">Ir a Estrellas</a></p>
+    </article>
+
+    <article class="card" role="article" style="background:rgba(255,255,255,0.02);padding:1rem;border-radius:10px">
+      <h3>Espacio-tiempo</h3>
+      <p class="kv">Conceptos básicos de la relatividad y cómo la gravedad curva el espacio.</p>
+      <p><a class="button" data-section="espaciotiempo" href="#espaciotiempo">Ir a Espacio-tiempo</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- Quick facts + dato aleatorio -->
+<section aria-label="Datos rápidos" style="margin-bottom:1.25rem;display:grid;grid-template-columns:1fr 320px;gap:1rem;align-items:start">
   <div>
-    <p>En este sitio verás explicaciones concisas, imágenes, un video y botones interactivos para ampliar información.</p>
+    <h3>Datos rápidos</h3>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;gap:1rem;flex-wrap:wrap">
+      <li style="background:rgba(255,255,255,0.02);padding:.8rem;border-radius:8px;min-width:140px">
+        <strong style="display:block;font-size:1.25rem">4.600 Millones de Años</strong>
+        <span class="kv">Edad del Sistema Solar</span>
+      </li>
+      <li style="background:rgba(255,255,255,0.02);padding:.8rem;border-radius:8px;min-width:140px">
+        <strong style="display:block;font-size:1.25rem">8 planetas y 5 Planetas enanos</strong>
+        <span class="kv">Planetas reconocidos</span>
+      </li>
+      <li style="background:rgba(255,255,255,0.02);padding:.8rem;border-radius:8px;min-width:140px">
+        <strong style="display:block;font-size:1.25rem">13.800 Millones de Años</strong>
+        <span class="kv">Edad aproximada del Universo</span>
+      </li>
+    </ul>
+
+    <div style="margin-top:.9rem">
+      <button id="random-fact" class="button">¿Sabías que…?</button>
+      <div id="fact-output" class="kv" style="margin-top:.6rem">Pulsa el botón para ver un dato curioso sobre el cosmos.</div>
+    </div>
   </div>
 
-  <aside>
-    <h4>Fuentes:</h4>
-    <ul>
-      <li>Imágenes: NASA / Unsplash.</li>
-    </ul>
-    <p class="kv"></p>
+  <aside style="background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px">
+    <h4>Acerca de este sitio</h4>
+    <p class="kv">Recomendación: visita el README para créditos y guía de despliegue.</p>
   </aside>
-</div>
+</section>
