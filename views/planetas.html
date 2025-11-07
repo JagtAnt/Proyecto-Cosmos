@@ -3,26 +3,75 @@
 
 <div class="media-grid">
   <div>
-    <figure>
-      <img src="images/sistema_solar.jpg" alt="Vista compuesta de los planetas del sistema solar" width="800" height="450">
-      <figcaption class="kv"></figcaption>
-    </figure>
-
     <h3>Explora curiosidades</h3>
-    <p>Pulsa los botones para mostrar datos interesantes de cada planeta.</p>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
-      <button class="button peek-btn" data-planet="mercurio">Mercurio</button>
-      <button class="button peek-btn" data-planet="venus">Venus</button>
-      <button class="button peek-btn" data-planet="tierra">Tierra</button>
-      <button class="button peek-btn" data-planet="marte">Marte</button>
-      <button class="button peek-btn" data-planet="jupiter">Júpiter</button>
-      <button class="button peek-btn" data-planet="saturno">Saturno</button>
-      <button class="button peek-btn" data-planet="urano">Urano</button>
-      <button class="button peek-btn" data-planet="neptuno">Neptuno</button>
+    <p>Pulsa las tarjetas o los botones para mostrar datos interesantes de cada planeta.</p>
+
+  
+    <div class="planet-grid" aria-label="Lista de planetas">
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" alt="Mercurio">
+        <button class="button peek-btn" data-planet="mercurio">Mercurio</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" alt="Venus">
+        <button class="button peek-btn" data-planet="venus">Venus</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" alt="Tierra">
+        <button class="button peek-btn" data-planet="tierra">Tierra</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" alt="Marte">
+        <button class="button peek-btn" data-planet="marte">Marte</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" alt="Júpiter">
+        <button class="button peek-btn" data-planet="jupiter">Júpiter</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg" alt="Saturno">
+        <button class="button peek-btn" data-planet="saturno">Saturno</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg" alt="Urano">
+        <button class="button peek-btn" data-planet="urano">Urano</button>
+      </div>
+      <div class="planet-item">
+        <img class="planet-thumb" src="https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg" alt="Neptuno">
+        <button class="button peek-btn" data-planet="neptuno">Neptuno</button>
+      </div>
     </div>
 
-    <div id="planet-info" style="margin-top:1rem;background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px" aria-live="polite">
-      <p class="kv">Selecciona un planeta para ver una curiosidad.</p>
+  
+    <div id="planet-info" class="planet-info" aria-live="polite" style="margin-top:1rem;background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px">
+      <p class="kv">Selecciona un planeta, cinturón o categoría para ver información.</p>
+    </div>
+
+  
+    <h4 style="margin-top:1rem">Extras</h4>
+  
+    <div class="planet-grid extras-grid" aria-label="Extras del sistema solar" style="margin-top:.25rem">
+      <div class="planet-item">
+        <img class="planet-thumb" src="images/enanos1.jpg" alt="Planetas enanos">
+        <button class="button peek-btn" data-planet="planetas_enanos">Planetas enanos</button>
+        <p class="kv" style="max-width:160px">Objetos que orbitan al Sol pero no han limpiado su órbita.</p>
+      </div>
+
+      <div class="planet-item">
+        <img class="planet-thumb" src="images/asteroide.avif" alt="Cinturón de asteroides">
+        <button class="button peek-btn" data-planet="cinturon_asteroides">Cinturón de asteroides</button>
+        <p class="kv" style="max-width:160px">Región entre Marte y Júpiter con millones de cuerpos rocosos.</p>
+      </div>
+
+      <div class="planet-item">
+        <img class="planet-thumb" src="images/cinturonk.webp" alt="Cinturón de Kuiper">
+        <button class="button peek-btn" data-planet="cinturon_kuiper">Cinturón de Kuiper</button>
+        <p class="kv" style="max-width:160px">Zona más allá de Neptuno con objetos helados y cuerpos transneptunianos.</p>
+      </div>
+    </div>
+  
+    <div id="extras-info" class="extras-info" aria-live="polite" style="margin-top:.75rem;background:rgba(255,255,255,0.01);padding:.8rem;border-radius:8px">
+      <p class="kv">Haz clic en una categoría extra para ver más información aquí.</p>
     </div>
   </div>
 
