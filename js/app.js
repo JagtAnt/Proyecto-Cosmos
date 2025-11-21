@@ -55,19 +55,19 @@ function attachStarHandlers() {
       if (data) {
         if (key === 'galaxias') {
           // Mostrar en el panel (debajo de galaxias)
-          starInfo.innerHTML = `<h4 style=\"margin-top:0\">${data.title}</h4>${data.html}`;
+          starInfo.innerHTML = `<h4 style="margin-top:0">${data.title}</h4>${data.html}`;
           starInfoTop.style.display = 'none';
           starInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
           // Mostrar en el panel superior (debajo de los botones de estrellas)
-          starInfoTop.innerHTML = `<h4 style=\"margin-top:0\">${data.title}</h4>${data.html}`;
+          starInfoTop.innerHTML = `<h4 style="margin-top:0">${data.title}</h4>${data.html}`;
           starInfoTop.style.display = '';
           // Limpiar el panel inferior
-          starInfo.innerHTML = `<p class=\"kv\">Pulsa el botón de galaxias para ver curiosidades sobre galaxias.</p>`;
+          starInfo.innerHTML = `<p class="kv">Pulsa el botón de galaxias para ver curiosidades sobre galaxias.</p>`;
           starInfoTop.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       } else {
-        starInfoTop.innerHTML = `<p class=\"kv\">Información no disponible.</p>`;
+        starInfoTop.innerHTML = `<p class="kv">Información no disponible.</p>`;
         starInfoTop.style.display = '';
       }
     });
@@ -76,8 +76,9 @@ function attachStarHandlers() {
   // Mensaje inicial
   starInfoTop.innerHTML = '';
   starInfoTop.style.display = 'none';
-  starInfo.innerHTML = `<p class=\"kv\">Pulsa los botones para ver datos y curiosidades sobre galaxias.</p>`;
+  starInfo.innerHTML = `<p class="kv">Pulsa los botones para ver datos y curiosidades sobre galaxias.</p>`;
 }
+
 document.addEventListener('DOMContentLoaded', () => {
   const content = document.getElementById('content');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
@@ -242,11 +243,24 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
 
-  // Inicializadores específicos (si la vista contiene esos elementos)
-  attachPlanetHandlers();
-  attachRandomFact();
-  attachQuickFacts();
-  attachStarHandlers();
+      // Inicializadores específicos (si la vista contiene esos elementos)
+      attachPlanetHandlers();
+      attachRandomFact();
+      attachQuickFacts();
+      attachStarHandlers();
+
+      // Logica de Feedback, conectado con validacion.js
+      if (name === 'feedback') {
+         if (!document.querySelector('script[src="js/validacion.js"]')) {
+            const script = document.createElement('script');
+            script.src = 'js/validacion.js';
+            script.onload = () => { if (window.iniciarValidacionFeedback) window.iniciarValidacionFeedback(); };
+            document.body.appendChild(script);
+         } else {
+            if (window.iniciarValidacionFeedback) window.iniciarValidacionFeedback();
+         }
+      }
+      // ----------------------------------------------------------------
 
       if (push) history.pushState({section:name}, '', `#${name}`);
     } catch (err) {
@@ -255,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-    function attachPlanetHandlers() {
+  function attachPlanetHandlers() {
       const peekButtons = Array.from(document.querySelectorAll('.peek-btn'));
       const planetInfo = document.getElementById('planet-info');
       const extrasInfo = document.getElementById('extras-info');
