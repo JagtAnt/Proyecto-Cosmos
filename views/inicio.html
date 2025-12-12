@@ -1,9 +1,11 @@
-
 <section class="inicio-hero" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-text">
-      <h2 id="hero-title">Explorando el Cosmos</h2>
-      <p class="kv">Un recurso interactivo para aprender sobre planetas, estrellas, galaxias y el espacio-tiempo. Descubre datos visuales y curiosidades.</p>
+
+      <h2 class="inicio-subtitle">Un recurso interactivo para aprender sobre planetas, estrellas, galaxias y el espacio-tiempo.</h2>
+      <p class="kv">
+        Aprende sobre planetas, estrellas, galaxias y fenómenos espaciales mediante un recurso interactivo y visual.
+      </p>
 
       <div class="hero-cta">
         <a href="#planetas" class="button" data-section="planetas" role="button">Explorar Planetas</a>
@@ -12,77 +14,110 @@
     </div>
 
     <figure class="hero-figure" aria-hidden="false">
-      <img src="images/universo_webb.png" alt="Fondo del cosmos con galaxias" width="1200" height="675" loading="lazy">
-      <figcaption class="kv">Fotografía tomada por el telescopio James Webb (NASA).</figcaption>
+      <img src="images/webb.png" alt="Fondo del cosmos con galaxias" width="1200" height="675" loading="lazy">
+      <figcaption class="kv">Telescopio James Webb (NASA).</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="summary-cards" aria-label="Resumen de secciones">
-  <div class="cards-grid">
-    <article class="card" role="article">
-      <h3>Planetas</h3>
-      <p class="kv">Recorrido por los planetas del sistema solar: imágenes, datos y curiosidades.</p>
-      <p><a class="button" data-section="planetas" href="#planetas">Ir a Planetas</a></p>
-    </article>
+<div class="main-dashboard-grid">
 
-    <article class="card" role="article">
-      <h3>Estrellas y Galaxias</h3>
-      <p class="kv">Tipos de estrellas, formación y las maravillas de las galaxias.</p>
-      <p><a class="button" data-section="estrellas" href="#estrellas">Ir a Estrellas</a></p>
-    </article>
+  <div class="content-panel left-panel">
+    
+    <section class="summary-cards" aria-label="Resumen de secciones">
+      <h3>Secciones Principales</h3>
+      <div class="cards-grid">
+        <article class="card" role="article">
+          <div class="card-icon">🪐</div>
+          <div class="card-content">
+            <h4>Planetas</h4>
+            <p class="kv">Recorrido por el sistema solar: datos y curiosidades.</p>
+            <a class="button small-btn" data-section="planetas" href="#planetas">Ir a Planetas</a>
+          </div>
+        </article>
+
+        <article class="card" role="article">
+          <div class="card-icon">✨</div>
+          <div class="card-content">
+            <h4>Estrellas y Galaxias</h4>
+            <p class="kv">Formación estelar y maravillas galácticas.</p>
+            <a class="button small-btn" data-section="estrellas" href="#estrellas">Ir a Estrellas</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="video-section" aria-label="Multimedia">
+      <div class="video-header">
+        <h3>Vista de nuestro sistema solar</h3>
+        <p class="kv">Los planetas orbitando al Sol.</p>
+      </div>
+      
+      <div class="video-wrapper">
+        <video id="cosmos-video" width="100%" loop>
+          <source src="videos/video-sistema.mp4" type="video/mp4">
+          Tu navegador no soporta video HTML5.
+        </video>
+        <div class="video-overlay"></div>
+      </div>
+
+      <div class="video-controls">
+        <button id="btn-play" class="button control-btn" title="Reproducir">▶ Play</button>
+        <button id="btn-pause" class="button control-btn" title="Pausar">⏸ Pause</button>
+        <span id="video-status" class="kv status-badge">Pausado</span>
+      </div>
+    </section>
   </div>
-</section>
 
-<section class="quick-facts-section" aria-label="Datos rápidos">
-  <div class="quick-facts-inner">
-    <div class="facts-column">
-      <h3>Datos rápidos</h3>
-
-      <div class="stats-grid" role="list">
-        
-        <div class="stat-card" role="listitem">
-          <div class="stat-icon" aria-hidden="true">🌌</div>
-          <div>
-            <div class="str">13.800 Millones de años</div>
-            <div class="kv">Edad aproximada del Universo</div>
-          </div>
+  <aside class="content-panel right-panel quick-facts-section">
+    <h3>Datos del Universo</h3>
+    
+    <div class="stats-grid-vertical" role="list">
+      <div class="stat-card horizontal" role="listitem">
+        <div class="stat-icon">🌌</div>
+        <div>
+          <div class="str">13.800 M</div>
+          <div class="kv">Años del Universo</div>
         </div>
-        
-        <div class="stat-card" role="listitem">
-          <div class="stat-icon" aria-hidden="true">☀️</div>
-          <div>
-            <div class="str">4.600 Millones de años</div>
-            <div class="kv">Edad del Sistema Solar</div>
-          </div>
-        </div>
-
-        <div class="stat-card" role="listitem">
-          <div class="stat-icon" aria-hidden="true">🪐</div>
-          <div>
-            <div class="str">8</div>
-            <div class="kv">Planetas reconocidos</div>
-          </div>
-        </div>
-
-        <div class="stat-card" role="listitem">
-          <div class="stat-icon" aria-hidden="true">🔭</div>
-          <div>
-            <div class="str">5</div>
-            <div class="kv">Planetas enanos</div>
-          </div>
+      </div>
+      
+      <div class="stat-card horizontal" role="listitem">
+        <div class="stat-icon">☀️</div>
+        <div>
+          <div class="str">4.600 M</div>
+          <div class="kv">Años del Sistema Solar</div>
         </div>
       </div>
 
-      <div class="random-fact-wrap">
-        <button id="random-fact" class="button">¿Sabías que…?</button>
-        <div id="fact-output" class="fact-output" aria-live="polite">Pulsa el botón para ver un dato curioso sobre el cosmos.</div>
+      <div class="stat-card horizontal" role="listitem">
+        <div class="stat-icon">🪐</div>
+        <div>
+          <div class="str">8</div>
+          <div class="kv">Planetas</div>
+        </div>
+      </div>
+
+      <div class="stat-card horizontal" role="listitem">
+        <div class="stat-icon">🔭</div>
+        <div>
+          <div class="str">5</div>
+          <div class="kv">Planetas enanos</div>
+        </div>
       </div>
     </div>
 
-    <aside class="quick-aside" aria-label="Acerca del sitio">
-      <h4>Acerca de este sitio</h4>
-      <p class="kv">Este recurso está diseñado con fines educativos e ilustrativos</p>
-    </aside>
-  </div>
-</section>
+    <div class="random-fact-wrap">
+      <h4>¿Sabías que...?</h4>
+      <div id="fact-output" class="fact-output" aria-live="polite">
+        Pulsa el botón para descubrir un dato cósmico.
+      </div>
+      <button id="random-fact" class="button full-width">🔄 Nuevo Dato</button>
+    </div>
+
+    <div class="site-info-footer">
+      <small class="kv">Recurso educativo ilustrativo.</small>
+    </div>
+  </aside>
+
+</div>
+

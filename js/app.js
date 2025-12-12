@@ -1,3 +1,4 @@
+// Funciones Auxiliares (Estrellas) 
 function attachStarHandlers() {
   const starBtns = Array.from(document.querySelectorAll('.star-btn'));
   const starInfo = document.getElementById('star-info');
@@ -54,15 +55,12 @@ function attachStarHandlers() {
       const data = starData[key];
       if (data) {
         if (key === 'galaxias') {
-          // Mostrar en el panel (debajo de galaxias)
           starInfo.innerHTML = `<h4 style="margin-top:0">${data.title}</h4>${data.html}`;
           starInfoTop.style.display = 'none';
           starInfo.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } else {
-          // Mostrar en el panel superior (debajo de los botones de estrellas)
           starInfoTop.innerHTML = `<h4 style="margin-top:0">${data.title}</h4>${data.html}`;
           starInfoTop.style.display = '';
-          // Limpiar el panel inferior
           starInfo.innerHTML = `<p class="kv">Pulsa el botón de galaxias para ver curiosidades sobre galaxias.</p>`;
           starInfoTop.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -73,158 +71,89 @@ function attachStarHandlers() {
     });
     btn.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') btn.click(); });
   });
-  // Mensaje inicial
   starInfoTop.innerHTML = '';
   starInfoTop.style.display = 'none';
   starInfo.innerHTML = `<p class="kv">Pulsa los botones para ver datos y curiosidades sobre galaxias.</p>`;
 }
 
+// --- BLOQUE PRINCIPAL ---
 document.addEventListener('DOMContentLoaded', () => {
   const content = document.getElementById('content');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
 
+  // Datos de Planetas
   const planetFacts = {
     mercurio: {
       name: 'Mercurio',
       img: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg',
-      facts: [
-        'Planeta más cercano al Sol',
-        'Tiene cambios de temperatura extremos: de −180°C en la noche a 430°C de día.',
-        'Debido a su órbita y rotación, el Sol puede parecer retroceder o “salir dos veces” en un mismo amanecer.'
-      ],
+      facts: ['Planeta más cercano al Sol', 'Tiene cambios de temperatura extremos: de −180°C en la noche a 430°C de día.', 'Debido a su órbita y rotación, el Sol puede parecer retroceder o “salir dos veces” en un mismo amanecer.'],
       details: { Diametro:'4,880 km²', Masa: '3.30×10^23 kg', Lunas: 0, Periodo: '88 días' }
     },
     venus: {
       name: 'Venus',
       img: 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg',
-      facts: [
-        'Es el planeta más caliente, con temperaturas en superficie de entre 460–475°C, debido a un efecto invernadero extremo',
-        'Gira en sentido retrógrado (al revés respecto a la mayoría de los planetas) y muy lentamente.',
-        'Debido a su rotacion lenta, un día en Venus (243 días terrestres) es más largo que su año (225 días terrestres).'
-      ],
+      facts: ['Es el planeta más caliente, con temperaturas en superficie de entre 460–475°C, debido a un efecto invernadero extremo', 'Gira en sentido retrógrado (al revés respecto a la mayoría de los planetas) y muy lentamente.', 'Debido a su rotacion lenta, un día en Venus (243 días terrestres) es más largo que su año (225 días terrestres).'],
       details: { Diametro: '12,104 km²', Masa: '4.87 × 10^24 kg', Lunas: 0, Periodo: '225 días' }
     },
     tierra: {
       name: 'Tierra',
       img: 'https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg',
-      facts: [
-        'Es el único planeta conocido que alberga vida y tiene agua líquida estable en la superficie.',
-        'Posee un campo magnético que nos protege del viento solar.',
-        'La atmósfera está compuesta principalmente de nitrógeno y oxígeno (lo que permite la respiración humana).'
-      ],
+      facts: ['Es el único planeta conocido que alberga vida y tiene agua líquida estable en la superficie.', 'Posee un campo magnético que nos protege del viento solar.', 'La atmósfera está compuesta principalmente de nitrógeno y oxígeno (lo que permite la respiración humana).'],
       details: { Diametro: '12,742 km²', Masa: '5.97 × 10^24 kg', Lunas: 1, Periodo: '365.24 días' }
     },
     marte: {
       name: 'Marte',
       img: 'https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg',
-      facts: [
-        'Conocido como el planeta rojo por su polvo rico en óxido de hierro (“herrumbre”).',
-        'Hay evidencias de agua pasada (ríos y lagos antiguos) y agua congelada en polos y subsuelo.', 
-        'Posee dos pequeñas lunas: Fobos y Deimos',
-        'Tiene el volcán más grande del sistema solar: Olympus Mons (más alto que el Monte Everest por mucho).'
-      ],
+      facts: ['Conocido como el planeta rojo por su polvo rico en óxido de hierro (“herrumbre”).', 'Hay evidencias de agua pasada (ríos y lagos antiguos) y agua congelada en polos y subsuelo.', 'Posee dos pequeñas lunas: Fobos y Deimos', 'Tiene el volcán más grande del sistema solar: Olympus Mons (más alto que el Monte Everest por mucho).'],
       details: { Diametro: '6,779 km²', Masa: '6.42 × 10^23 kg', Lunas: 2, Periodo: '687 días' }
     },
     jupiter: {
       name: 'Júpiter',
       img: 'https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg',
-      facts: [
-        'Planeta más masivo del sistema solar',
-        'Posee la Gran Mancha Roja: una enorme tormenta persistente',
-        'Tiene decenas de lunas, siendo Io, Europa, Ganimedes y Calisto las más grandes',
-        'Tiene una gravedad muy fuerte, lo que hace que naturalmente atraiga muchos asteorides y cometas.',
-        'Al ser gasoeoso no tiene una superficie sólida como la Tierra.'
-      ],
+      facts: ['Planeta más masivo del sistema solar', 'Posee la Gran Mancha Roja: una enorme tormenta persistente', 'Tiene decenas de lunas, siendo Io, Europa, Ganimedes y Calisto las más grandes', 'Tiene una gravedad muy fuerte, lo que hace que naturalmente atraiga muchos asteorides y cometas.', 'Al ser gasoeoso no tiene una superficie sólida como la Tierra.'],
       details: { Diametro: '139,820 km²', Masa: '1.90 × 10^27 kg', Lunas: 79, Periodo: '11.86 años' }
     },
     saturno: {
       name: 'Saturno',
       img: 'https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg',
-      facts: [
-        'Famoso por sus anillos: billones de partículas de hielo y roca, desde polvo hasta bloques grandes.',
-        'De sus muchas lunas, Titán es la mayor y posee atmósfera, esta compuesta por metano y nitrógeno.',
-        'Encelado (otra de sus lunas) expulsa géiseres de agua desde su polo sur, lo que indica un posible indicio de un océano subterráneo.',
-        'Al igual que Jupiter, es un gigante gaseoso sin superficie sólida.'
-      ],
+      facts: ['Famoso por sus anillos: billones de partículas de hielo y roca, desde polvo hasta bloques grandes.', 'De sus muchas lunas, Titán es la mayor y posee atmósfera, esta compuesta por metano y nitrógeno.', 'Encelado (otra de sus lunas) expulsa géiseres de agua desde su polo sur, lo que indica un posible indicio de un océano subterráneo.', 'Al igual que Jupiter, es un gigante gaseoso sin superficie sólida.'],
       details: { Diametro: '116,460 km²', Masa: '5.68 × 10^26 kg', Lunas: 82, Periodo: '29.45 años' }
     },
     urano: {
       name: 'Urano',
       img: 'https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg',
-      facts: [
-        "Su color azulado-verdoso se debe al metano en la atmósfera, que absorbe rojo.",
-        'Es un gigante helado con temperaturas muy frías',
-        'Posee anillos y varias lunas pequeñas',
-        'Es un gigante helado (compuesto de agua, amoníaco y metano “congelados” mezclados con gas).',
-        'Gira de lado: su eje está inclinado 98°, por eso tiene estaciones extremas que duran décadas.'
-      ],
+      facts: ["Su color azulado-verdoso se debe al metano en la atmósfera, que absorbe rojo.", 'Es un gigante helado con temperaturas muy frías', 'Posee anillos y varias lunas pequeñas', 'Es un gigante helado (compuesto de agua, amoníaco y metano “congelados” mezclados con gas).', 'Gira de lado: su eje está inclinado 98°, por eso tiene estaciones extremas que duran décadas.'],
       details: { Diametro: '50,724 km²', Masa: '8.68 × 10^25 kg', Lunas: 27, Periodo: '84 años' }
     },
     neptuno: {
       name: 'Neptuno',
       img: 'https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg',
-      facts: [
-        'Es el planeta más lejano y tiene los vientos más rápidos observados: Mas de 2.000 km/h.',
-        'Tiene una gran Mancha Oscura similar a la Gran Mancha Roja',
-        'Emite más calor interno del que recibe del Sol (nucleo aún caliente).',
-        'Triton, su luna más grande, tiene géiseres que expulsan nitrógeno líquido.',
-        'Tiene anillos tenues y un color azul intenso causado por el metano.',
-        'Junto con Urano, es un gigante helado.'
-
-      ],
+      facts: ['Es el planeta más lejano y tiene los vientos más rápidos observados: Mas de 2.000 km/h.', 'Tiene una gran Mancha Oscura similar a la Gran Mancha Roja', 'Emite más calor interno del que recibe del Sol (nucleo aún caliente).', 'Triton, su luna más grande, tiene géiseres que expulsan nitrógeno líquido.', 'Tiene anillos tenues y un color azul intenso causado por el metano.', 'Junto con Urano, es un gigante helado.'],
       details: { Diametro: '49,244 km²', Masa:'1.02 × 10^26 kg', Lunas: 14, Periodo: '164.8 años' }
     },
-    /* Extras */
     planetas_enanos: {
       name: 'Planetas enanos',
       img: 'images/enanos.webp',
-      facts: [
-        'Pluton fue reclasificado como planeta enano en 2006 y posee 5 lunas, siendo Caronte, tan grande que ambos forman casi un sistema doble.',
-        'Eris es casi del mismo tamaño que Plutón pero más masivo, su descubrimiento en 2005 motivó la nueva definición de “planeta” y la reclasificación de Plutón.',
-        'Haumea tiene una forma ovalada y alargada, parecida a un balón de rugby, debido a su rotación rapidísima (solo 4 horas por giro), es uno de los pocos objetos del sistema solar con anillos fuera de los planetas gigantes.',
-        'Makemake es el tercer planeta enano más grande conocido del sistema solar y tiene una superficie cubierta de metano congelado.',
-        'Ceres es el único planeta enano en el cinturón de asteroides y es el más pequeño de los cinco reconocidos oficialmente.'
-      ],
-      details: {
-        Nombres: 'Plutón, Eris, Haumea, Ceres y Makemake',
-        Descripcion: 'Un planeta enano es un cuerpo celeste que orbita al Sol y tiene forma casi esférica, pero no ha limpiado su órbita de otros objetos, osea se parece a un planeta, pero comparte su zona con otros cuerpos, como asteroides o hielo.',
-        Tamaño: 'Van desde los 940 km² (Ceres) hasta los 2,377 km² (Plutón).'
-      }
+      facts: ['Pluton fue reclasificado como planeta enano en 2006 y posee 5 lunas, siendo Caronte, tan grande que ambos forman casi un sistema doble.', 'Eris es casi del mismo tamaño que Plutón pero más masivo, su descubrimiento en 2005 motivó la nueva definición de “planeta” y la reclasificación de Plutón.', 'Haumea tiene una forma ovalada y alargada, parecida a un balón de rugby, debido a su rotación rapidísima (solo 4 horas por giro), es uno de los pocos objetos del sistema solar con anillos fuera de los planetas gigantes.', 'Makemake es el tercer planeta enano más grande conocido del sistema solar y tiene una superficie cubierta de metano congelado.', 'Ceres es el único planeta enano en el cinturón de asteroides y es el más pequeño de los cinco reconocidos oficialmente.'],
+      details: { Nombres: 'Plutón, Eris, Haumea, Ceres y Makemake', Descripcion: 'Un planeta enano es un cuerpo celeste que orbita al Sol y tiene forma casi esférica, pero no ha limpiado su órbita de otros objetos, osea se parece a un planeta, pero comparte su zona con otros cuerpos, como asteroides o hielo.', Tamaño: 'Van desde los 940 km² (Ceres) hasta los 2,377 km² (Plutón).' }
     },
     cinturon_asteroides: {
       name: 'Cinturón de asteroides',
       img: 'images/cinturon.jpg',
-      facts: [
-        'Es una región llena de millones de fragmentos rocosos que orbitan al Sol.',
-        'Aunque parece lleno de objetos, el espacio entre ellos es enorme: una nave podría pasar sin chocar con nada.',
-        'Ceres es el mayor objeto y fue clasificado como planeta enano',
-        'Se formó con restos que nunca llegaron a formar un planeta, debido a la gravedad de Júpiter.',
-        'Muchos meteoritos que caen en la Tierra provienen de allí.'
-      ],
-      details: {
-        Ubicación: 'Entre Marte y Júpiter',
-        Composición: 'Roca y metales, con algunos cuerpos que contienen minerales hidratados'
-      }
+      facts: ['Es una región llena de millones de fragmentos rocosos que orbitan al Sol.', 'Aunque parece lleno de objetos, el espacio entre ellos es enorme: una nave podría pasar sin chocar con nada.', 'Ceres es el mayor objeto y fue clasificado como planeta enano', 'Se formó con restos que nunca llegaron a formar un planeta, debido a la gravedad de Júpiter.', 'Muchos meteoritos que caen en la Tierra provienen de allí.'],
+      details: { Ubicación: 'Entre Marte y Júpiter', Composición: 'Roca y metales, con algunos cuerpos que contienen minerales hidratados' }
     },
     cinturon_kuiper: {
       name: 'Cinturón de Kuiper',
       img: 'images/kuiper.jpg',
-      facts: [
-        'Es una vasta región de hielo, roca y polvo, parecida al cinturón de asteroides pero mucho más grande.',
-        'Aquí se encuentran varios planetas enanos, como Plutón, Haumea, Makemake y Eris.',
-        'Los objetos del cinturón están formados por material primitivo, restos del nacimiento del sistema solar.',
-        'Se cree que de esta región provienen muchos cometas de período corto (como el Halley).'
-      ],
-      details: {
-        Ubicación: 'Más allá de Neptuno (~30–55 UA)',
-        Distancia: 'Aprox. 30 a 55 unidades astronómicas (UA) o más allá de 4,5 mil millones de km del Sol'
-      }
+      facts: ['Es una vasta región de hielo, roca y polvo, parecida al cinturón de asteroides pero mucho más grande.', 'Aquí se encuentran varios planetas enanos, como Plutón, Haumea, Makemake y Eris.', 'Los objetos del cinturón están formados por material primitivo, restos del nacimiento del sistema solar.', 'Se cree que de esta región provienen muchos cometas de período corto (como el Halley).'],
+      details: { Ubicación: 'Más allá de Neptuno (~30–55 UA)', Distancia: 'Aprox. 30 a 55 unidades astronómicas (UA) o más allá de 4,5 mil millones de km del Sol' }
     }
   };
 
   function capitalize(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
-  //CARGA DE VISTA
+  // --- CARGA DE VISTAS ---
   async function loadSection(name, push = true) {
     try {
       const res = await fetch(`views/${name}.html`, {cache: "no-store"});
@@ -242,14 +171,19 @@ document.addEventListener('DOMContentLoaded', () => {
         link.setAttribute('aria-current', isActive ? 'true' : 'false');
       });
 
-
-      // Inicializadores específicos (si la vista contiene esos elementos)
+      // Inicializadores específicos
       attachPlanetHandlers();
       attachRandomFact();
       attachQuickFacts();
       attachStarHandlers();
+      
+      // Lógica específica de Inicio para animacion de imagen
+      if (name === 'inicio') {
+        attachVideoHandlers();
+        animateHeroImage(); 
+      }
 
-      // Logica de Feedback, conectado con validacion.js
+      // Lógica de Feedback
       if (name === 'feedback') {
          if (!document.querySelector('script[src="js/validacion.js"]')) {
             const script = document.createElement('script');
@@ -260,7 +194,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (window.iniciarValidacionFeedback) window.iniciarValidacionFeedback();
          }
       }
-      // ----------------------------------------------------------------
 
       if (push) history.pushState({section:name}, '', `#${name}`);
     } catch (err) {
@@ -324,7 +257,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-  // Navegacion global
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-section]');
     if (!el) return;
@@ -337,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Motor de datos random
+  // Funcion de datos aleatorios
   function attachRandomFact() {
     const btn = document.getElementById('random-fact');
     const output = document.getElementById('fact-output');
@@ -358,18 +290,19 @@ document.addEventListener('DOMContentLoaded', () => {
       "La velocidad de la luz es de 299,792 kilómetros por segundo, Eso significa que en un solo segundo, la luz podría darle casi 7 vueltas completas a la Tierra! 🌍.",
     ];
 
+    let currentIndex = 0;
+
     newBtn.addEventListener('click', () => {
-      const i = Math.floor(Math.random() * facts.length);
       output.classList.remove('show');
-      void output.offsetWidth; // reflow para reiniciar animación
-      output.textContent = facts[i];
+      void output.offsetWidth; 
+      output.textContent = facts[currentIndex];
       output.classList.add('show');
+      currentIndex = (currentIndex + 1) % facts.length;
     });
 
     newBtn.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') newBtn.click(); });
   }
 
-  // --- QUICK FACTS (contador animado) ---
   function attachQuickFacts(){
     const stats = Array.from(document.querySelectorAll('.stat-number'));
     if (!stats.length) return;
@@ -400,7 +333,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }, stepTime);
     }
 
-    // Mini animacion si esta disponible
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -415,7 +347,6 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(stats[0]);
   }
 
-  // Links nav
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -425,12 +356,70 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') link.click(); });
   });
 
-  // Carga inicial
   window.addEventListener('popstate', (e) => {
     const sec = (e.state && e.state.section) || location.hash.replace('#','') || 'inicio';
     loadSection(sec, false);
   });
 
+  // LÓGICA DE VIDEO
+  function attachVideoHandlers() {
+    const video = document.getElementById('cosmos-video');
+    const btnPlay = document.getElementById('btn-play');
+    const btnPause = document.getElementById('btn-pause');
+    const statusText = document.getElementById('video-status');
+
+    if (!video || !btnPlay || !btnPause) return;
+
+    btnPlay.addEventListener('click', () => {
+      video.play();
+      if (statusText) statusText.textContent = "Reproduciendo video... 🎥";
+      btnPlay.style.opacity = '0.5';
+      btnPause.style.opacity = '1';
+    });
+
+    btnPause.addEventListener('click', () => {
+      video.pause();
+      if (statusText) statusText.textContent = "Video pausado ⏸";
+      btnPlay.style.opacity = '1';
+      btnPause.style.opacity = '0.5';
+    });
+  }
+  
+  // 1. ANIMACIÓN DE IMAGEN (SOLO EN INICIO)
+  function animateHeroImage() {
+    const heroImg = document.querySelector('.hero-figure');
+    if (heroImg) {
+      // Estado Inicial
+      heroImg.style.opacity = '0';
+      heroImg.style.transform = 'translateY(20px)';
+      heroImg.style.transition = 'opacity 2s ease, transform 2s ease';
+
+      // Disparador a los 2 segundos
+      setTimeout(() => {
+        heroImg.style.opacity = '1';
+        heroImg.style.transform = 'translateY(0)';
+      }, 2000);
+    }
+  }
+
+  // ANIMACIÓN GLOBAL DEL TÍTULO (SCROLL)
+  function initGlobalTitleEffect() {
+    const navTitle = document.getElementById('dynamic-title'); 
+    
+    if (navTitle) {
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        // Multiplicamos por -1 para que el brillo vaya en dirección contraria al scroll
+        navTitle.style.backgroundPositionX = `${-scrollY}px`;
+      });
+    }
+  }
+
+  // Inicialización Global
+  initGlobalTitleEffect(); // Activamos el efecto del título
+  
+  // Carga inicial
   const initial = location.hash.replace('#','') || 'inicio';
   loadSection(initial, false);
+
 });
