@@ -9,6 +9,7 @@ Consola limpia sin errores, Evalucacion 4:
 <img width="762" height="1058" alt="Captura de pantalla (34)" src="https://github.com/user-attachments/assets/8168cb6e-37ad-4c43-b103-d34cb722f567" />
 
 Pestaña Network:
+
 <img width="587" height="1080" alt="Captura de pantalla (36)" src="https://github.com/user-attachments/assets/8ad0042a-4e0c-419d-8226-8a2ff3e165cf" />
 <img width="582" height="1080" alt="Captura de pantalla (35)" src="https://github.com/user-attachments/assets/638d3286-909a-4c56-a723-d44539fdfeea" />
 
