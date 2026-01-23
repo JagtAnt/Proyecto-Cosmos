@@ -1,62 +1,156 @@
+<section class="inicio-hero" style="min-height: auto; padding-bottom: 1rem;">
+  <div class="hero-text">
+    <h2>Estrellas y Galaxias</h2>
+    <p class="kv">Descubre los motores de energía del universo y las estructuras masivas que forman.</p>
+  </div>
+</section>
 
-<h2>Estrellas y galaxias</h2>
-<p class="kv">Descubre qué son las estrellas, sus tipos, cómo nacen y mueren, y cómo se agrupan en galaxias de distintos tipos y tamaños.</p>
+<div class="container" style="padding: 0; display: flex; flex-direction: column; gap: 2rem;">
 
-<div class="media-grid">
-  <div>
-    <h3>¿Qué es una estrella?</h3>
-    <p>Una estrella es una enorme esfera de gas caliente (principalmente hidrógeno y helio) que emite luz y energía debido a reacciones nucleares en su núcleo. El Sol es la estrella más cercana a la Tierra.</p>
+  <div class="content-panel" style="width: 100%;">
+    
+    <section class="video-section" aria-label="Ciclo estelar" style="background: transparent; border: none; padding: 0;">
+      <div class="video-header">
+        <h3>✨ El Ciclo de Vida</h3>
+        <p class="kv">¿Cómo nacen, viven y mueren las estrellas?</p>
+      </div>
+      
+      <div class="media-grid" style="grid-template-columns: 1fr; gap: 1rem; margin-top: 0;">
+        <p style="color: var(--text);">
+          Las estrellas no son eternas. Nacen en nubes de gas, brillan por millones de años transformando hidrógeno en helio, y finalmente mueren en eventos espectaculares.
+        </p>
+        
+        <div class="video-controls" style="justify-content: flex-start; flex-wrap: wrap; background: rgba(255,255,255,0.05);">
+          <button class="button star-btn" data-star="nacimiento">🐣 Nacimiento</button>
+          <button class="button star-btn" data-star="muerte">💀 Muerte</button>
+          <button class="button star-btn" data-star="curiosidades">❓ Curiosidades</button>
+        </div>
 
-    <h4>Tipos principales de estrellas</h4>
-    <ul>
-      <li>Las estrellas brillan con diferentes colores según su temperatura.</li>
-      <li><b>Enanas rojas:</b> Pequeñas, frías y muy longevas.</li>
-      <li><b>Enanas amarillas:</b> Como el Sol, de tamaño y temperatura intermedios.</li>
-      <li><b>Gigantes y supergigantes:</b> Mucho más grandes y luminosas, pero viven menos tiempo, brillan en tonos azulados y blancos.</li>
-      <li><b>Enanas blancas:</b> Restos densos de estrellas que han agotado su combustible.</li>
-      <li><b>Estrellas de neutrones:</b> Al ocurrir una supernova, si la estrella no es lo suficientemente grande para formar un agujero negro, su núcleo se empieza a comprimir tanto que los protones y electrones se combinan, formando neutrones y comienzan a girar tan rapido que emiten pulsos regulares de radiación, llamados púlsares.</li>
-      <li><b>Agujeros Negros:</b> Si a diferencia del punto anterior, la estrella tiene la suficiente masa, todo su material se comprime en un punto diminuto y extremadamente denso llamado singularidad, que al colapsar el nucleo sobre si mismo se forma una región del espacio donde la gravedad es tan fuerte que nada puede escapar, ni siquiera la luz.</li>
-    </ul>
+        <div id="star-info-top" class="planet-info fade-in" style="display: none; margin-top: 0.5rem; background: rgba(11, 103, 208, 0.15); border: 1px solid var(--accent);"></div>
+      </div>
+    </section>
 
+    <h3 style="margin-top: 3rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Clasificación Estelar</h3>
+    
+    <div class="star-carousel-wrapper">
+      
+      <button id="prev-slide" class="carousel-btn" aria-label="Anterior">❮</button>
 
-    <div class="star-buttons" style="margin:1.2rem 0 .7rem 0;display:flex;gap:.7rem;flex-wrap:wrap">
-      <button class="button star-btn" data-star="curiosidades">Curiosidades sobre estrellas</button>
-      <button class="button star-btn" data-star="nacimiento">¿Cómo nacen?</button>
-      <button class="button star-btn" data-star="muerte">¿Cómo mueren?</button>
+      <div class="carousel-track" id="star-track">
+        
+        <div class="carousel-slide active">
+          <div class="slide-content">
+            <img src="images/enana_roja.jpg" alt="Enana Roja" class="slide-img">
+            <div class="slide-info">
+              <h4>Enana Roja</h4>
+              <p class="kv">Son las estrellas más comunes del universo. Pequeñas, frías y extremadamente longevas (viven billones de años).</p>
+              <div class="stat-badge">Temperatura: ~3,000°C</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <img src="images/amarilla.jpg" alt="Sol" class="slide-img">
+            <div class="slide-info">
+              <h4>Enana Amarilla</h4>
+              <p class="kv">Estrellas medianas y estables, como nuestro Sol. Tienen una vida media de unos 10.000 millones de años.</p>
+              <div class="stat-badge">Temperatura: ~5,500°C</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <img src="images/azul.jpg" alt="Gigante Azul" class="slide-img">
+            <div class="slide-info">
+              <h4>Supergigante Azul</h4>
+              <p class="kv">Estrellas masivas y extremadamente brillantes. Consumen su combustible muy rápido y mueren jóvenes en supernovas.</p>
+              <div class="stat-badge">Temperatura: +10,000°C</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <img src="images/estrella_neutrones.jpeg" alt="Estrella de Neutrones" class="slide-img">
+            <div class="slide-info">
+              <h4>Estrella de Neutrones</h4>
+              <p class="kv">El núcleo colapsado de una estrella gigante. Es tan densa que una cucharadita pesaría millones de toneladas.</p>
+              <div class="stat-badge">Tamaño: ~20km diámetro</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <div class="slide-content">
+            <img src="images/agujero-negro.webp" alt="Agujero Negro" class="slide-img">
+            <div class="slide-info">
+              <h4>Agujero Negro</h4>
+              <p class="kv">El estado final de las estrellas más masivas. Su gravedad es infinita y nada, ni siquiera la luz, puede escapar de él.</p>
+              <div class="stat-badge">Gravedad: Infinita</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button id="next-slide" class="carousel-btn" aria-label="Siguiente">❯</button>
+      
+      <div class="carousel-indicators" id="carousel-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
     </div>
 
-    <div id="star-info-top" class="planet-info" aria-live="polite" style="margin-top:1.2rem;background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px;display:none"></div>
 
-    <h3 style="margin-top:2.2rem">¿Qué es una galaxia?</h3>
-    <p>Una galaxia es un enorme conjunto de estrellas, gas, polvo y materia oscura unidos por la gravedad. Nuestra galaxia es la Vía Láctea, que contiene cientos de miles de millones de estrellas.</p>
-
-    <h4>Tipos de galaxias</h4>
-    <ul>
-      <li><b>Espirales:</b> Como la Vía Láctea, con brazos en espiral.</li>
-      <li><b>Elípticas:</b> Forma ovalada, con pocas regiones de formación estelar.</li>
-      <li><b>Irregulares:</b> Sin forma definida, a menudo resultado de colisiones.</li>
-    </ul>
-
-    <div class="star-buttons" style="margin:1.2rem 0 .7rem 0;display:flex;gap:.7rem;flex-wrap:wrap">
-      <button class="button star-btn" data-star="galaxias">Curiosidades sobre galaxias</button>
+    <h3 style="margin-top: 3.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Tipos de Galaxias</h3>
+    
+    <div class="planet-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+      <div class="planet-item card" style="align-items: flex-start; text-align: left; padding: 1rem;">
+        <img src="images/galaxy.jpg" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 0.8rem;" alt="Galaxia Espiral">
+        <h4 style="margin: 0; color: var(--accent-light);">Espirales</h4>
+        <p class="kv" style="font-size: 0.95rem;">Brazos curvos rotando.</p>
+      </div>
+      <div class="planet-item card" style="align-items: flex-start; text-align: left; padding: 1rem;">
+        <img src="images/eliptica.jpg" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 0.8rem;" alt="Galaxia Elíptica">
+        <h4 style="margin: 0; color: var(--accent-light);">Elípticas</h4>
+        <p class="kv" style="font-size: 0.95rem;">Forma de huevo, estrellas viejas.</p>
+      </div>
+      <div class="planet-item card" style="align-items: flex-start; text-align: left; padding: 1rem;">
+        <img src="images/irregular.jpg" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 0.8rem;" alt="Galaxia Irregular">
+        <h4 style="margin: 0; color: var(--accent-light);">Irregulares</h4>
+        <p class="kv" style="font-size: 0.95rem;">Sin forma definida, caos estelar.</p>
+      </div>
     </div>
 
-    <div id="star-info" class="planet-info" aria-live="polite" style="margin-top:1.2rem;background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px">
-      <p class="kv">Pulsa los botones para ver datos y curiosidades sobre galaxias.</p>
+    <button class="button star-btn full-width" data-star="galaxias" style="margin-bottom: 1rem; padding: 1rem;">🌀 Ver Curiosidades sobre Galaxias</button>
+    <div id="star-info" class="planet-info fade-in" aria-live="polite" style="background: rgba(0,0,0,0.3); border: 1px solid var(--accent);">
+      <p class="kv">Pulsa el botón de arriba para cargar datos interesantes.</p>
     </div>
   </div>
 
-  <aside>
-    <figure class="hero-figure">
-      <img src="https://imgs.search.brave.com/tdLijmRneEy8_Kv6Oo7812oXm-3R1IUUenzrpS7IIFk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jb25j/ZXB0by5kZS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAxOS8wNy9n/YWxheGlhLWUxNTYx/OTQ4MDkyODQ2Lmpw/Zw" alt="Imagen de una galaxia espiral" width="1000" height="600">
-      <figcaption class="kv">Galaxia espiral (ejemplo).</figcaption>
-    </figure>
-    <h4>Recursos</h4>
-    <ul>
-      <li><a class="kv" href="https://es.wikipedia.org/wiki/Estrella" target="_blank" rel="noopener">Wikipedia: Estrella</a></li>
-      <li><a class="kv" href="https://es.wikipedia.org/wiki/Galaxia" target="_blank" rel="noopener">Wikipedia: Galaxia</a></li>
-      <li><a class="kv" href="https://www.nasa.gov/subject/6892/stars/" target="_blank" rel="noopener">NASA - Stars</a></li>
-      <li><a class="kv" href="https://www.esa.int/Science_Exploration/Space_Science/Stars_and_galaxies" target="_blank" rel="noopener">ESA - Stars and galaxies</a></li>
-    </ul>
-  </aside>
+  <div class="content-panel" style="background: linear-gradient(to right, rgba(11, 21, 51, 0.9), rgba(11, 103, 208, 0.15)); border: 1px solid rgba(255,255,255,0.1);">
+    <div class="media-grid" style="grid-template-columns: 350px 1fr; gap: 2.5rem; margin-top: 0; align-items: center;">
+      <figure class="hero-figure" style="margin: 0; box-shadow: 0 10px 40px rgba(0,0,0,0.6);">
+         <img src="images/pilares.avif" alt="Pilares de la Creación" style="border-radius: 8px; width: 100%; height: auto; display: block;">
+      </figure>
+      <div>
+        <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.8rem; margin-top: 0; color: #fff;">Los Pilares de la Creación</h3>
+        <h4 style="color: var(--accent-light); margin-top: 0;">Nebulosa del Águila (M16)</h4>
+        <p style="margin-top: 1rem; line-height: 1.6; color: var(--text);">Esta es una de las imágenes más icónicas de la astronomía. Son enormes columnas de gas interestelar y polvo situadas a unos 6.500 años luz de la Tierra.</p>
+        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+          <h4 style="font-size: 1rem; color: #fff;">Recursos Externos</h4>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+            <a class="button small-btn" href="https://es.wikipedia.org/wiki/Pilares_de_la_Creaci%C3%B3n" target="_blank">📖 Wikipedia</a>
+            <a class="button small-btn" href="https://www.nasa.gov/image-feature/the-pillars-of-creation" target="_blank">🚀 NASA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </div>
