@@ -14,3 +14,4 @@ Pestaña Network:
 <img width="582" height="1080" alt="Captura de pantalla (35)" src="https://github.com/user-attachments/assets/638d3286-909a-4c56-a723-d44539fdfeea" />
 
 
+Link de la pagina en el servidor: https://explorando-el-cosmos.netlify.app/
